@@ -238,21 +238,17 @@ cd ticketera-hito-final-frontend
 # 2) Instalar dependencias
 pnpm install
 
-# 3) Configurar variable de entorno para que el frontend apunte al backend en prod
-# Crea .env.local en la raíz del frontend:
-echo "VITE_API_BASE_URL=http://localhost:8081" > .env.local
-
-# 4) Arrancar frontend
-pnpm run dev
-# Abre http://localhost:5173
+# 3) Arrancar frontend Angular (proxy.conf.json redirige /api -> http://localhost:8081)
+pnpm start
+# Abre http://localhost:4200
 ```
 
 **Verificación end-to-end:**
-1. Abre <http://localhost:5173> → cartelera cargada desde backend prod
+1. Abre <http://localhost:4200> → cartelera cargada desde backend prod
 2. Compra entradas → pedido 201, stock descuenta
 3. Ve a `/admin` → login con `admin@ticketera.com` / `admin123!` (perfil dev) o con el admin creado en prod → crea ciudad → crea evento → aparece en cartelera
 
-> 💡 El frontend usa `VITE_API_BASE_URL` para saber dónde está la API. En dev usa proxy Vite; en prod apunta directo a `localhost:8081`.
+> 💡 Asegúrate de incluir `http://localhost:4200` en `CORS_ALLOWED_ORIGINS` dentro del `.env` del backend.
 
 ---
 

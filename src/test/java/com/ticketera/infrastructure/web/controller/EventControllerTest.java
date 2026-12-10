@@ -61,7 +61,7 @@ class EventControllerTest {
     private Event sampleEvent() {
         return Event.reconstitute(1L, new EventId("evt-1"),
             new CityId(1L), "Jazz Night", "Teatro", 100, 90,
-            "Miles Davis", LocalDateTime.of(2026, 12, 1, 20, 0), "20:00",
+            "Miles Davis", LocalDateTime.now().plusDays(30), "20:00",
             25000.0, true, EventStatus.ON_SALE, "/images/jazz.webp");
     }
 
